@@ -254,6 +254,24 @@ const DEMO = [
     annual_total:7272300,
     bonus_items:["年度活動贊助金$50,000","免費政府包租代管媒合專案服務","免費法律資訊服務","免費財務系統建置","每月高階幹部陪同例會","每月現場督導巡視4次以上"]
   },
+  {id:"contract_termite_115",date:"2026-12-08",title:"白蟻防治工程合約115年度（永大除蟲）",equipment_type:"病蟲害防治",location:"1F公設10處、大廳、2F/3F公設、各棟梯廳及頂樓",
+    problem_description:"社區全區公設白蟻防治。範圍：1F共10處公設區（A高爾夫球室、B健身房、C閱覽室、C撞球室、D鋼琴室含後方房間、D打鼓室含後方房間、E媽媽教室、E兒童遊戲室、F投籃機遊戲室、F洗衣室）；一樓大廳加二樓公設全域（含6間KTV包廂）；三樓公設及三樓戶外區花圃土壤；A~F棟各棟側邊土壤；各棟一樓梯廳及各棟頂樓（R1+R2）室內全域。施工範圍須包含木作天花板和牆面。",
+    solution:"委託永大除蟲企業有限公司施作，使用特滅多乳劑（Termidor® 25 EC，芬普尼Fipronil 2.92% w/w，環署衛輸字第0604號，特殊環境衛生用藥；無忌避性、緩效性、接觸毒及連鎖傳播作用）。另含施工後白蟻檢測2次（半年一次，免費），並贈送環保間德國蟑螂防治1次及B1、B2、B3地下室全域消毒（含庫房）。",
+    selected_vendor:"永大除蟲企業有限公司",
+    amount_total:400000,
+    warranty:5,
+    urgency:"medium",
+    completion_status:"待施工",
+    tags:["白蟻","病蟲害防治","合約存檔","保固5年"],
+    contract_date:"2026-12-08",
+    payment_terms:"乙方施工完畢經甲方驗收完成後開立發票，甲方以匯款或三十日期票支付。工程總價NT$400,000（含稅）。",
+    contract_notes:"保固：上述區域5年，R2頂樓3年；中庭戶外木桌區白蟻防治不保固。保固期內施工範圍若有白蟻蟲蛀，乙方應無償加強防治處理。施工後白蟻檢測免費2次（半年一次）。贈送環保間德國蟑螂防治1次及B1~B3地下室全域消毒（含庫房）。作業區域如因增建改建擴大，經雙方同意得更改合約金額。",
+    vendor_contact:"杜詩瑞（代表人）",
+    vendor_phone:"(02)2647-6883",
+    vendor_address:"新北市汐止區忠三街73號",
+    vendor_tax_id:"27516515",
+    annual_total:400000
+  },
 ];
 
 const COLORS = ["#2d6a4f","#52b788","#b45309","#1d4ed8","#b91c1c","#6d28d9","#0891b2"];
@@ -1178,8 +1196,7 @@ export default function App(){
           <span style={{fontWeight:600,fontSize:15}}>{titles[page]}</span>
           <div style={{display:"flex",gap:10}}>
             <button style={{...S.btnG,fontSize:11,color:"#b91c1c",borderColor:"#f87171"}} onClick={async()=>{
-              if(window.confirm("⚠️ 重置為最新預設資料？
-使用者自行新增的資料會保留，系統預設資料強制更新")){
+              if(window.confirm("⚠️ 重置為最新預設資料？\n使用者自行新增的資料會保留，系統預設資料強制更新")){
                 try{
                   const res = await window.storage.get("records");
                   const stored = res ? JSON.parse(res.value) : [];
