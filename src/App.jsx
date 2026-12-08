@@ -1,5 +1,14 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 
+// 在 Vercel 等一般網站上沒有 window.storage，改用瀏覽器 localStorage 保存資料
+if (typeof window !== "undefined" && !window.storage) {
+  window.storage = {
+    get: async k => { const v = localStorage.getItem(k); return v === null ? null : { key: k, value: v }; },
+    set: async (k, v) => { localStorage.setItem(k, v); return { key: k, value: v }; },
+    delete: async k => { localStorage.removeItem(k); return { key: k, deleted: true }; },
+  };
+}
+
 // Safe array helper - converts anything to array
 const toArr = v => Array.isArray(v) ? v : (v && typeof v === 'string' ? [v] : []);
 
@@ -607,6 +616,7 @@ export default function App(){
   const [page, setPage] = useState("dashboard");
   const [records, setRecords] = useState([]);
   const [modal, setModal] = useState(null);
+  const [showContract, setShowContract] = useState(false);
   const [iFiles, setIFiles] = useState([]);
   const [iStatus, setIStatus] = useState({});
   const [extracting, setExtracting] = useState(false);
@@ -796,7 +806,8 @@ export default function App(){
           <div style={{marginBottom:12}}><label style={S.lbl}>緊急程度</label><select style={S.inp} value={mForm.urgency} onChange={e=>setMForm(f=>({...f,urgency:e.target.value}))}><option value="low">🟢 例行</option><option value="medium">🟡 一般</option><option value="high">🔴 緊急</option></select></div>
           <div style={{marginBottom:16}}><label style={S.lbl}>問題描述</label><textarea style={{...S.inp,height:64,resize:"vertical"}} value={mForm.problem_description} onChange={e=>setMForm(f=>({...f,problem_description:e.target.value}))}/></div>
           <div style={{borderTop:"1px solid #e2e0d8",paddingTop:14,marginBottom:14}}>
-            <div style={{fontSize:12,fontWeight:600,color:"#1d4ed8",marginBottom:10}}>📄 合約資訊（選填）</div>
+            <div style={{fontSize:12,fontWeight:600,color:"#1d4ed8",marginBottom:showContract?10:0,cursor:"pointer",userSelect:"none"}} onClick={()=>setShowContract(v=>!v)}>{showContract?"▾":"▸"} 📄 合約資訊（選填，點此{showContract?"收合":"展開"}）</div>
+            {showContract&&<>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:10}}>
               <div><label style={S.lbl}>合約編號</label><input style={S.inp} value={mForm.contract_no||""} onChange={e=>setMForm(f=>({...f,contract_no:e.target.value}))} placeholder="CT-2026-001"/></div>
               <div><label style={S.lbl}>簽約日期</label><input style={S.inp} type="date" value={mForm.contract_date||""} onChange={e=>setMForm(f=>({...f,contract_date:e.target.value}))}/></div>
@@ -806,8 +817,11 @@ export default function App(){
             <div style={{marginBottom:10}}><label style={S.lbl}>付款方式</label><input style={S.inp} value={mForm.payment_terms||""} onChange={e=>setMForm(f=>({...f,payment_terms:e.target.value}))} placeholder="定金30%、工程款60%、尾款10%"/></div>
             <div><label style={S.lbl}>合約重點條款</label><textarea style={{...S.inp,height:56,resize:"vertical"}} value={mForm.contract_notes||""} onChange={e=>setMForm(f=>({...f,contract_notes:e.target.value}))} placeholder="保固1年、逾期罰款、材料品牌規定"/></div>
             <div style={{marginTop:10}}><label style={S.lbl}>📎 合約影本連結（Google Drive / OneDrive）</label><input style={S.inp} value={mForm.contract_url||""} onChange={e=>setMForm(f=>({...f,contract_url:e.target.value}))} placeholder="貼上雲端硬碟分享連結"/></div>
+            </>}
           </div>
+          <div style={{position:"sticky",bottom:0,background:"#fff",margin:"0 -18px -18px",padding:"12px 18px",borderTop:"1px solid #e2e0d8",borderRadius:"0 0 10px 10px",boxShadow:"0 -4px 10px rgba(0,0,0,.05)",zIndex:5}}>
           <button style={{...S.btnP,width:"100%",justifyContent:"center"}} onClick={()=>{if(!mForm.title){alert("請填寫案件名稱");return;}save([...records,{...mForm,id:"m_"+Date.now(),amount_total:Number(mForm.amount_total)||0,warranty:Number(mForm.warranty)||0,tags:[]}]);setMForm({title:"",date:"",equipment_type:"電梯",problem_description:"",selected_vendor:"",amount_total:"",urgency:"medium",warranty:"",location:""});setPage("records");}}>✓ 儲存案件</button>
+          </div>
         </div>
       </div>
     </div>
